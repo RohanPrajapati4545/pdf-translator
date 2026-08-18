@@ -1,0 +1,91 @@
+/* ---------- Global reset ---------- */
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: hidden; /* prevent the outer page from ever scrolling */
+}
+
+body {
+  font-size: 15px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Keep heading sizes calm instead of Bootstrap's large defaults */
+h1,
+.h5 {
+  font-size: 1.1rem;
+}
+
+.small,
+small {
+  font-size: 0.8rem;
+}
+
+/* ---------- PDF Translator layout ---------- */
+.pdf-translator-app {
+  height: 100vh;
+  overflow: hidden;
+}
+
+.pdf-translator-body {
+  min-height: 0; /* required so flex children can scroll instead of pushing height */
+}
+
+.pdf-sidebar {
+  width: 38%;
+  min-width: 320px;
+  max-width: 420px;
+  min-height: 0;
+}
+
+.pdf-main {
+  min-width: 0; /* prevents the iframe/text panel from forcing horizontal scroll */
+  min-height: 0;
+}
+
+.pdf-scroll {
+  overflow-y: auto;
+  overflow-x: hidden;
+  min-height: 0;
+}
+
+/* ---------- Responsive: stack on tablets/phones ---------- */
+@media (max-width: 767.98px) {
+  .pdf-translator-body {
+    flex-direction: column;
+    overflow-y: auto;
+    overflow-x: hidden;
+  }
+
+  .pdf-sidebar {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    max-height: 48vh;
+    border-right: none !important;
+    border-bottom: 1px solid #dee2e6;
+  }
+
+  .pdf-main {
+    min-height: 52vh;
+  }
+}
+
+@media (max-width: 575.98px) {
+  body {
+    font-size: 14px;
+  }
+
+  h1,
+  .h5 {
+    font-size: 1rem;
+  }
+}
